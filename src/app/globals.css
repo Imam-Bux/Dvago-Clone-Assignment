@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5a941c;
+  --color-body: #f8fafc;
+  --animate-marquee: continuous-marquee 25s linear infinite;
+}
+
+@keyframes continuous-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
