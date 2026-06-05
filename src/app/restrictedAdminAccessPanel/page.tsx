@@ -32,22 +32,30 @@ export default function AdminPage() {
   };
 
   const handleLogin = async (e: React.FormEvent) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const isAuthenticated = await verifyAdmin(email, pass);
+    try {
+      const isAuthenticated = await verifyAdmin(email, pass);
 
-    if (isAuthenticated) {
-      setIsAuth(true);
-      await fetchData();
-    } else {
-      alert("Invalid Credentials");
+      if (isAuthenticated) {
+        const { error: authError } = await supabase.auth.signInWithPassword({
+          email: email,
+          password: pass,
+        });
+        if (authError) {
+          alert("Supabase Database Auth Failed: " + authError.message);
+          return;
+        }
+        setIsAuth(true);
+        await fetchData();
+      } else {
+        alert("Invalid Credentials");
+      }
+    } catch (error) {
+      console.error("Auth error:", error);
+      alert("An error occurred during login.");
     }
-  } catch (error) {
-    console.error("Auth error:", error);
-    alert("An error occurred during login.");
-  }
-};
+  };
 
   const saveProduct = async () => {
     const parsedPrice = Number(formData.price);
